@@ -27,11 +27,50 @@ async function cross(from,swap){const overlay=$('crossing'),box=from.getBounding
 function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
 function localMedia(path){if(typeof path!=='string'||!path.startsWith('assets/')||path.includes('..')||/[\\?#]/.test(path))return null;return path;}
 function renderContent(data){const body=$('detailBody');body.replaceChildren();$('detailSubtitle').textContent=data.subtitle||`Portal ${currentDay}`;
-for(const photo of (Array.isArray(data.photos)?data.photos:[])){const src=localMedia(photo.src);if(!src)continue;const frame=node('div','photo-frame'),img=node('img');img.src=src;img.alt=photo.alt||'Un recuerdo de nosotros';img.decoding='async';frame.append(img);body.append(frame);}
+for(const photo of (Array.isArray(data.photos)?data.photos:[])){const src=localMedia(photo.src);if(!src)continue;const frame=node('div','photo-frame'),img=node('img');img.src=src;img.alt=photo.alt||'Un recuerdo de nosotros';img.decoding='async';img.addEventListener('error',()=>{frame.replaceChildren(node('p','media-note','La foto todavía no está disponible.'));});frame.append(img);body.append(frame);}
 if(typeof data.text==='string'&&data.text.trim())body.append(node('p','letter',data.text));
-for(const item of (Array.isArray(data.audio)?data.audio:[])){const src=localMedia(item.src);if(!src)continue;const track=node('div','track');track.append(node('span','track-label',item.title||'Una canción para ti'));const player=node('audio');player.controls=true;player.preload='metadata';player.src=src;track.append(player,node('p','track-tip','Si no empieza sola, toca ▶ para escucharla.'));body.append(track);player.addEventListener('play',()=>{for(const other of body.querySelectorAll('audio'))if(other!==player)other.pause();});}
+for(const item of (Array.isArray(data.audio)?data.audio:[])){const src=localMedia(item.src);if(!src)continue;const track=node('div','track');track.append(node('span','track-label',item.title||'Una canción para ti'));const player=node('audio');player.controls=true;player.preload='metadata';player.src=src;player.loop=item.loop===true;player.addEventListener('error',()=>{track.querySelector('.track-tip').textContent='El audio no está disponible todavía. Puedes volver a entrar más tarde.';});track.append(player,node('p','track-tip','Si no empieza sola, toca ▶ para escucharla.'));body.append(track);player.addEventListener('play',()=>{for(const other of body.querySelectorAll('audio'))if(other!==player)other.pause();});}
 if(!body.childElementCount)body.append(node('p','empty','Este recuerdo todavía se está preparando. Vuelve a entrar más tarde, mi ovejita. ♡'));
+if(data.quiz)renderQuiz(data.quiz,body);
 const first=body.querySelector('audio');if(first&&soundEnabled)first.play().catch(()=>{});
+}
+function renderQuiz(quiz,body){
+ if(typeof quiz.question!=='string'||!Array.isArray(quiz.options)||!quiz.options.length)return;
+ const section=node('section','portal-quiz'),reveal=node('button','primary quiz-reveal','Mostrar pregunta');
+ reveal.type='button';reveal.setAttribute('aria-expanded','false');reveal.setAttribute('aria-controls','portalQuestion');
+ const panel=node('div','quiz-panel');panel.id='portalQuestion';panel.hidden=true;
+ const question=node('h3','quiz-question',quiz.question);question.tabIndex=-1;
+ const choices=node('div','quiz-choices'), result=node('div','quiz-result');result.hidden=true;
+ result.setAttribute('role','status');result.setAttribute('aria-live','polite');
+ let answered=false;
+ for(const option of quiz.options){
+  const button=node('button','quiz-choice');button.type='button';
+  const icon=localMedia(option.icon);
+  if(icon){const img=node('img','quiz-icon');img.src=icon;img.alt='';button.append(img);}
+  button.append(node('span','quiz-label',option.label));choices.append(button);
+  button.addEventListener('click',()=>{
+   if(answered)return;answered=true;
+   const wasPlaying=Array.from(body.querySelectorAll('audio')).some(a=>!a.paused);
+   for(const a of body.querySelectorAll('audio'))a.pause();
+   for(const b of choices.querySelectorAll('button'))b.disabled=true;
+   button.classList.add(option.correct?'is-correct':'is-wrong');
+   const track=body.querySelector('.track');
+   if(track){track.hidden=true;for(const a of track.querySelectorAll('audio')){a.pause();a.removeAttribute('src');a.load();}}
+   result.hidden=false;result.classList.add(option.correct?'is-correct':'is-wrong');
+   result.append(node('div','quiz-symbol',option.correct?'♡':'!'),node('p','quiz-message',option.message));
+   const src=localMedia(option.audio);
+   if(src){
+    const feedback=node('div','track quiz-feedback'),label=node('span','track-label',option.audioTitle||'Sonido de respuesta'),player=node('audio'),tip=node('p','track-tip','Si no suena, toca ▶ para escuchar.');
+    player.controls=true;player.preload='auto';player.src=src;
+    player.addEventListener('error',()=>{tip.textContent='El audio no está disponible todavía.';});
+    feedback.append(label,player,tip);result.append(feedback);
+    if(soundEnabled||wasPlaying)player.play().catch(()=>{});
+   }
+   result.scrollIntoView({block:'nearest',behavior:reduceMotion.matches?'auto':'smooth'});
+  });
+ }
+ panel.append(question,choices,result);section.append(reveal,panel);body.append(section);
+ reveal.addEventListener('click',()=>{panel.hidden=false;reveal.setAttribute('aria-expanded','true');reveal.hidden=true;question.focus({preventScroll:true});panel.scrollIntoView({block:'nearest',behavior:reduceMotion.matches?'auto':'smooth'});});
 }
 async function loadContent(day){const request=++activeRequest,body=$('detailBody');body.replaceChildren(node('p','empty','Abriendo el recuerdo…'));try{const res=await fetch(`contenido/${String(day).padStart(2,'0')}.json`,{cache:'no-store'});if(!res.ok)throw new Error(String(res.status));const data=await res.json();if(request===activeRequest&&currentDay===day)renderContent(data);}catch(err){if(request!==activeRequest||currentDay!==day)return;body.replaceChildren(node('p','empty','Este recuerdo todavía se está preparando o no hay conexión. Vuelve a intentarlo más tarde. ♡'));const retry=node('button','small-button retry','Volver a intentar');retry.addEventListener('click',()=>loadContent(day));body.append(retry);}}
 async function selectDay(day,b){if(busy||currentDay!==null)return;if(!isOpen(day)){toast(`Este portal todavía está cerrado.\nSe abre el ${dateLabel(day)}.\nFaltan ${timeLeft(unlockAt(day)-Date.now())}.`);return;}

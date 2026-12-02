@@ -1,0 +1,38 @@
+{
+  "subtitle": "Segundo portal",
+  "photos": [
+    {
+      "src": "assets/cartas-dia-02.jpg",
+      "alt": "Las dos cartas que nos escribimos"
+    }
+  ],
+  "text": "Mira, los 2 escribiéndonos cartas jsjsjsjs\nTe adoro mi ovejita, ese poema es tuyo, ya te lo había mandado por WhatsApp pero no te lo he dado en persona, si aciertas en la siguiente pregunta te lo doy.",
+  "audio": [
+    {
+      "src": "assets/running-up-that-hill.mp3",
+      "title": "Running Up That Hill · Kate Bush",
+      "loop": true
+    }
+  ],
+  "quiz": {
+    "question": "¿Cuál universo de superhéroes es mi favorito?",
+    "options": [
+      {
+        "label": "Marvel",
+        "icon": "assets/spiderman.svg",
+        "correct": true,
+        "message": "Te has ganado una cartita de amor por conocerme tan bien jajaja, amo el universo cinematográfico de Marvel, lastimosamente la carta viene acompañada de un beso.",
+        "audio": "assets/marvel-intro.mp3",
+        "audioTitle": "Intro de Marvel"
+      },
+      {
+        "label": "DC Comics",
+        "icon": "assets/batman.svg",
+        "correct": false,
+        "message": "Muy mal, de castigo tendrás un beso.",
+        "audio": "assets/error-quiz.wav",
+        "audioTitle": "Sonido de error"
+      }
+    ]
+  }
+}
