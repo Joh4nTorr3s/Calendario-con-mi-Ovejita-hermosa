@@ -6,9 +6,9 @@ const doors=$('doors'), calendar=$('calendar'), detail=$('detail'), ambient=$('a
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let soundEnabled=false, currentDay=null, busy=false, previousFocus=null, toastTimer, audioFade, activeRequest=0;
 let lastCount=-1;
-function unlockAt(day){return Date.parse(`${YEAR}-${MONTH}-${String(day).padStart(2,'0')}T${day===2?'20':'00'}:00:00${OFFSET}`);}
+function unlockAt(day){return Date.parse(`${YEAR}-${MONTH}-${String(day).padStart(2,'0')}T${day===2?'20':'09'}:00:00${OFFSET}`);}
 function isOpen(day,now=Date.now()){return day===1||now>=unlockAt(day);}
-function dateLabel(day){return `${day} de diciembre · ${day===2?'8:00 p. m.':'12:00 a. m. (medianoche)'}`;}
+function dateLabel(day){return `${day} de diciembre · ${day===2?'8:00 p. m.':'9:00 a. m.'}`;}
 function timeLeft(ms){let s=Math.max(0,Math.ceil(ms/1000)),d=Math.floor(s/86400);s%=86400;let h=Math.floor(s/3600),m=Math.floor(s%3600/60);return `${d?d+' d · ':''}${String(h).padStart(2,'0')} h ${String(m).padStart(2,'0')} min ${String(s%60).padStart(2,'0')} s`;}
 const buttons=new Map();
 for(const day of dates){const b=document.createElement('button');b.type='button';b.className='door';b.dataset.day=String(day);const n=document.createElement('span');n.className='door-number';n.textContent=day;b.append(n);if(day===2){const note=document.createElement('span');note.className='door-note';note.textContent='8:00 p. m.';b.append(note);}b.addEventListener('click',()=>selectDay(day,b));doors.append(b);buttons.set(day,b);}
