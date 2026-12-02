@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10090d"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="description" content="Un diciembre especial, al otro lado.">
+<title>Diciembre · Para ti, mi ovejita..</title><link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="atmosphere" aria-hidden="true"><div class="mist"></div><div id="particles"></div></div>
+<main id="calendar" class="calendar">
+<header class="heading"><span class="eyebrow">DICIEMBRE · 2026</span><div class="title-rule"></div><h1>DICIEMBRE</h1><div class="title-rule lower"></div><p class="subtitle">Para ti, mi ovejita..</p><p class="tagline">31 portales · Un mundo para nosotros</p></header>
+<div class="statusbar"><span id="progress">1 de 31 portales abiertos</span><button id="sound" class="small-button" type="button" aria-pressed="false">♪ Música: no</button></div>
+<section id="doors" class="doors" aria-label="Portales de diciembre"></section>
+<div class="next"><span class="live-dot"></span><span id="nextText" aria-live="off"></span></div>
+<footer>Incluso en el otro lado, te elegiría a ti. <span>♡</span></footer>
+</main>
+<section id="welcome" class="welcome" aria-label="Bienvenida"><div class="welcome-content"><span class="eyebrow">UN DICIEMBRE EN EL OTRO LADO</span><div class="welcome-portal" aria-hidden="true"></div><h2>Para ti,<br>mi ovejita..</h2><p>Hay algo especial esperándote al otro lado.</p><button id="enter" class="primary">Entrar al calendario <span>→</span></button><button id="silent" class="quiet">Entrar sin música</button></div></section>
+<section id="detail" class="detail" hidden aria-labelledby="detailTitle"><div class="detail-inner"><button id="back" class="small-button back" type="button">← Volver al calendario</button><header class="detail-heading"><span class="eyebrow">EL OTRO LADO</span><h2 id="detailTitle"></h2><p id="detailSubtitle"></p></header><div id="detailBody" aria-live="polite"></div><div class="end-heart" aria-hidden="true">♡</div><button id="backBottom" class="quiet" type="button">Regresar al calendario</button></div></section>
+<div id="crossing" class="crossing" aria-hidden="true" hidden><div class="crossing-portal"></div><div class="crossing-red"></div></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<audio id="ambient" src="assets/ambiente.mp3" loop preload="none"></audio>
+<script src="app.js" defer></script>
+</body></html>
