@@ -8,12 +8,13 @@ let soundEnabled=false, currentDay=null, busy=false, previousFocus=null, toastTi
 let lastCount=-1;
 const cachedPortalAudio=new Map();let preparedAudio=null;
 function unlockAt(day){return Date.parse(`${YEAR}-${MONTH}-${String(day).padStart(2,'0')}T${day===2?'20':'09'}:00:00${OFFSET}`);}
-function isOpen(day,now=Date.now()){return day===1||now>=unlockAt(day);}
+function isOpen(day,now=Date.now()){ return day===1 || (day===6 && portal3Solved) || now>=unlockAt(day);
+}
 function dateLabel(day){return `${day} de diciembre · ${day===2?'8:00 p. m.':'9:00 a. m.'}`;}
 function timeLeft(ms){let s=Math.max(0,Math.ceil(ms/1000)),d=Math.floor(s/86400);s%=86400;let h=Math.floor(s/3600),m=Math.floor(s%3600/60);return `${d?d+' d · ':''}${String(h).padStart(2,'0')} h ${String(m).padStart(2,'0')} min ${String(s%60).padStart(2,'0')} s`;}
 const buttons=new Map();
 for(const day of dates){const b=document.createElement('button');b.type='button';b.className='door';b.dataset.day=String(day);const n=document.createElement('span');n.className='door-number';n.textContent=day;b.append(n);if(day===2){const note=document.createElement('span');note.className='door-note';note.textContent='8:00 p. m.';b.append(note);}b.addEventListener('click',()=>selectDay(day,b));doors.append(b);buttons.set(day,b);}
-function updateClock(){const now=Date.now(),open=dates.filter(d=>isOpen(d,now));if(open.length!==lastCount){for(const [day,b] of buttons){const yes=isOpen(day,now);b.classList.toggle('open',yes);b.classList.toggle('locked',!yes);b.setAttribute('aria-label',`${day} de diciembre, ${yes?'abierto':'cerrado, se abre '+dateLabel(day)}`);const note=b.querySelector('.door-note');if(note)note.hidden=yes;} $('progress').textContent=`${open.length} de 31 portales abiertos`;lastCount=open.length;}
+function updateClock(){const now=Date.now(),open=dates.filter(d=>isOpen(d,now));if(open.length!==lastCount){for(const [day,b] of buttons){const yes=isOpen(day,now);b.classList.toggle('open',yes);b.classList.toggle('locked',!yes);b.classList.toggle('special-blink', day === 6 && portal3Solved);b.setAttribute('aria-label',`${day} de diciembre, ${yes?'abierto':'cerrado, se abre '+dateLabel(day)}`);const note=b.querySelector('.door-note');if(note)note.hidden=yes;} $('progress').textContent=`${open.length} de 31 portales abiertos`;lastCount=open.length;}
 const next=dates.find(d=>!isOpen(d,now));$('nextText').textContent=next?`Portal ${next} · ${timeLeft(unlockAt(next)-now)}`:'Todos los portales están abiertos ♡';}
 function toast(message){clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,4500);}
 function soundLabel(){ $('sound').setAttribute('aria-pressed',String(soundEnabled));$('sound').textContent=`♪ Música: ${soundEnabled?'sí':'no'}`;}
@@ -68,9 +69,246 @@ for(const item of (Array.isArray(data.audio)?data.audio:[])){
  player.addEventListener('play',()=>{for(const other of body.querySelectorAll('audio'))if(other!==player)other.pause();});
 }
 discardPreparedAudio();
+if(data.puzzle) renderPuzzle(data.puzzle, body);
 if(!body.childElementCount)body.append(node('p','empty','Este recuerdo todavía se está preparando. Vuelve a entrar más tarde, mi ovejita. ♡'));
 if(data.quiz)renderQuiz(data.quiz,body);
 if(firstTrack&&soundEnabled&&firstTrack.player.paused)firstTrack.play();
+}
+let portal3Solved = false;
+
+try {
+    portal3Solved =
+        localStorage.getItem('portal3Solved') === 'true';
+} catch {}
+
+function renderPuzzle(data, body) {
+
+    const src = localMedia(data.image);
+    if (!src) return;
+
+    const section = node('section', 'portal-puzzle');
+
+    const title = node('h3', 'puzzle-title', data.title);
+
+    const instructions = node(
+        'p',
+        'puzzle-instructions',
+        'Desliza las piezas hasta completar nuestra foto.'
+    );
+
+    const board = node('div', 'puzzle-board');
+
+    const counter = node('p', 'puzzle-counter', 'Movimientos: 0');
+
+    const result = node('div', 'puzzle-result');
+    result.hidden = true;
+    result.setAttribute('aria-live', 'polite');
+
+    section.append(title, instructions, board, counter, result);
+    body.append(section);
+
+    const rows = 3;
+    const cols = 3;
+    const total = rows * cols;
+    const empty = total - 1;
+
+    let state = Array.from({length: total}, (_, i) => i);
+    let moves = 0;
+    let completed = false;
+
+    function isSolved() {
+        return state.every((tile, index) => tile === index);
+    }
+
+    function neighbors(index) {
+        return state.map((_, i) => i).filter(i => {
+            const rowDistance = Math.abs(
+                Math.floor(i / cols) - Math.floor(index / cols)
+            );
+
+            const colDistance = Math.abs(
+                i % cols - index % cols
+            );
+
+            return rowDistance + colDistance === 1;
+        });
+    }
+
+    function shuffle() {
+
+        do {
+            let previous = -1;
+
+            for (let i = 0; i < 45; i++) {
+
+                const position = state.indexOf(empty);
+
+                const options = neighbors(position)
+                    .filter(index => index !== previous);
+
+                const next = options[
+                    Math.floor(Math.random() * options.length)
+                ];
+
+                [state[position], state[next]] =
+                    [state[next], state[position]];
+
+                previous = position;
+            }
+
+        } while (isSolved());
+    }
+
+    function finish() {
+
+        completed = true;
+        portal3Solved = true;
+
+        try {
+            localStorage.setItem('portal3Solved', 'true');
+        } catch {}
+
+        lastCount = -1;
+        updateClock();
+
+        const photo = node('img', 'puzzle-complete-photo');
+        photo.src = src;
+        photo.alt = 'Nuestra fotografía completa';
+
+        board.replaceChildren(photo);
+        board.classList.add('completed');
+
+        instructions.hidden = true;
+        result.hidden = false;
+
+        result.replaceChildren(
+            node('div', 'puzzle-heart', '♡'),
+            node('h3', 'puzzle-congratulations', '¡Felicidades!'),
+            node('p', 'puzzle-message', data.successMessage)
+        );
+    }
+
+    function move(index) {
+
+        if (completed) return;
+
+        const emptyIndex = state.indexOf(empty);
+
+        if (!neighbors(emptyIndex).includes(index)) return;
+
+        const oldBox = board.children[index].getBoundingClientRect();
+
+        [state[index], state[emptyIndex]] =
+            [state[emptyIndex], state[index]];
+
+        moves++;
+        counter.textContent = `Movimientos: ${moves}`;
+
+        if (isSolved()) {
+            finish();
+            return;
+        }
+
+        draw();
+
+        const piece = board.children[emptyIndex];
+        const newBox = piece.getBoundingClientRect();
+
+        if (!reduceMotion.matches) {
+            piece.animate([
+                {
+                    transform: `translate(${oldBox.left - newBox.left}px, ${oldBox.top - newBox.top}px)`
+                },
+                {
+                    transform: 'translate(0, 0)'
+                }
+            ], {
+                duration: 150,
+                easing: 'ease-out'
+            });
+        }
+    }
+    function draw() {
+
+        board.replaceChildren();
+
+        state.forEach((tile, index) => {
+
+            const piece = node('button', 'puzzle-piece');
+            piece.type = 'button';
+
+            if (tile === empty) {
+
+                piece.classList.add('empty');
+                piece.disabled = true;
+
+            } else {
+
+                const row = Math.floor(tile / cols);
+                const col = tile % cols;
+
+                piece.style.backgroundImage = `url("${src}")`;
+                piece.style.backgroundSize = '300% 300%';
+                piece.style.backgroundPosition =
+                    `${col * 50}% ${row * 50}%`;
+
+                piece.setAttribute('aria-label', `Pieza ${tile + 1}`);
+
+                let startX = 0;
+                let startY = 0;
+                let dragged = false;
+
+                piece.addEventListener('pointerdown', event => {
+                    startX = event.clientX;
+                    startY = event.clientY;
+                    dragged = false;
+
+                    piece.setPointerCapture(event.pointerId);
+                });
+
+                piece.addEventListener('pointerup', event => {
+
+                    const dx = event.clientX - startX;
+                    const dy = event.clientY - startY;
+
+                    if (Math.max(Math.abs(dx), Math.abs(dy)) < 12) {
+                        return;
+                    }
+
+                    dragged = true;
+
+                    const blank = state.indexOf(empty);
+
+                    if (!neighbors(blank).includes(index)) return;
+
+                    const direction = Math.abs(dx) > Math.abs(dy)
+                        ? Math.sign(dx)
+                        : Math.sign(dy) * cols;
+
+                    if (index + direction === blank) {
+                        move(index);
+                    }
+                });
+
+                piece.addEventListener('click', () => {
+                    if (!dragged && piece.isConnected) {
+                        move(index);
+                    }
+                    dragged = false;
+                });
+            }
+
+            board.append(piece);
+        });
+    }
+
+    if (portal3Solved) {
+        counter.hidden = true;
+        finish();
+    } else {
+        shuffle();
+        draw();
+    }
 }
 function renderQuiz(quiz,body){
  if(typeof quiz.question!=='string'||!Array.isArray(quiz.options)||!quiz.options.length)return;

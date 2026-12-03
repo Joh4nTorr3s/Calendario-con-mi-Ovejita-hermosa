@@ -1,0 +1,11 @@
+{
+  "subtitle": "Tercer portal",
+  "puzzle": {
+    "title": "Resuélvelo y te ganas un esquimo",
+    "image": "assets/portal-03.jpg",
+    "rows": 3,
+    "cols": 3,
+    "successMessage": "Muy bien mi amor, te has ganado una salida el domingo 6.",
+    "unlockDay": 6
+  }
+}
