@@ -57,6 +57,32 @@ function createTrack(item,player){
 }
 function renderContent(data){const body=$('detailBody');body.replaceChildren();$('detailSubtitle').textContent=data.subtitle||`Portal ${currentDay}`;
 for(const photo of (Array.isArray(data.photos)?data.photos:[])){const src=localMedia(photo.src);if(!src)continue;const frame=node('div','photo-frame'),img=node('img');img.src=src;img.alt=photo.alt||'Un recuerdo de nosotros';img.decoding='async';img.addEventListener('error',()=>{frame.replaceChildren(node('p','media-note','La foto todavía no está disponible.'));});frame.append(img);body.append(frame);}
+// Reproducción de videos en los portales
+for (const video of (Array.isArray(data.videos) ? data.videos : [])) {
+    const src = localMedia(video.src);
+    if (!src) continue;
+
+    const frame = node('div', 'photo-frame');
+    const el = node('video');
+
+    el.src = src;
+    el.controls = true;
+    el.preload = 'metadata';
+    el.playsInline = true;
+
+    if (video.title) {
+        el.setAttribute('title', video.title);
+    }
+
+    el.addEventListener('error', () => {
+        frame.replaceChildren(
+            node('p', 'media-note', 'El video todavía no está disponible.')
+        );
+    });
+
+    frame.append(el);
+    body.append(frame);
+}
 if(typeof data.text==='string'&&data.text.trim())body.append(node('p','letter',data.text));
 let firstTrack=null;
 for(const item of (Array.isArray(data.audio)?data.audio:[])){

@@ -182,3 +182,17 @@
         filter: drop-shadow(0 0 18px #ff003c);
     }
 }
+
+/* VIDEOS DE LOS PORTALES */
+
+.photo-frame video {
+    display: block;
+    width: 100%;
+    max-height: 65dvh;
+    object-fit: contain;
+    background: #11090c;
+    border: 1px solid #ff7a4d;
+    border-radius: 6px;
+    box-shadow: 0 0 16px #ff3c2288;
+    margin: auto;
+}
