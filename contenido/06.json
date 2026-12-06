@@ -1,4 +1,10 @@
 {
-  "subtitle": "Nuestra próxima cita",
-  "text": "Hora de la cita 2:00 p. m."
+  "subtitle": "Tu mirada",
+  "photos": [
+    {
+      "src": "assets/portal-06.jpg",
+      "alt": "Un recuerdo juntos"
+    }
+  ],
+  "text": "Una de las cosas más lindas que tengo es tu mirada. Tu mirada me envuelve mucho, me hace sentir que en ti tengo todo lo que quiero, y cuando me dices que eres solo mía, lo termino de confirmar.\n\nTe mando muchos besos, amochito😍."
 }
