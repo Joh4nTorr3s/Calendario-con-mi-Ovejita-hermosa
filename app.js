@@ -98,6 +98,24 @@ discardPreparedAudio();
 if(data.puzzle) renderPuzzle(data.puzzle, body);
 if(!body.childElementCount)body.append(node('p','empty','Este recuerdo todavía se está preparando. Vuelve a entrar más tarde, mi ovejita. ♡'));
 if(data.quiz)renderQuiz(data.quiz,body);
+if (currentDay === 8 && data.hawkins === true) {
+
+    const registration = node(
+        'section',
+        'hawkins-register'
+    );
+
+    registration.id = 'hawkinsRegister';
+
+    registration.textContent =
+        'Conectando con el otro lado...';
+
+    body.append(registration);
+
+    window.dispatchEvent(
+        new Event('hawkins:portal8')
+    );
+}
 if(firstTrack&&soundEnabled&&firstTrack.player.paused)firstTrack.play();
 }
 let portal3Solved = false;

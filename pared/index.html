@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<script>
+    if (
+        location.hostname === 'joh4ntorr3s.github.io'
+    ) {
+
+        window.OneSignalDeferred =
+            window.OneSignalDeferred || [];
+
+        OneSignalDeferred.push(
+            async function (OneSignal) {
+
+                await OneSignal.init({
+                    appId: "d0db7b62-29cc-40fc-9f30-cc4fc36b7a34"
+                });
+
+            }
+        );
+
+        const sdk = document.createElement('script');
+
+        sdk.src =
+            'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+
+        document.head.appendChild(sdk);
+    }
+</script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10090d">
+    <meta name="robots" content="noindex,nofollow,noarchive">
+
+    <title>Nuestro Hawkins | Pared de luces</title>
+
+    <link rel="icon" href="../assets/icon-192.png">
+    <link rel="stylesheet" href="pared.css?v=2">
+</head>
+
+<body>
+
+<main class="hawkins">
+
+    <header class="hawkins-header">
+
+        <a href="../" class="back-button">
+            ← Volver al calendario
+        </a>
+
+        <p class="eyebrow">EL OTRO LADO</p>
+
+        <h1>NUESTRO HAWKINS</h1>
+
+        <p class="subtitle">
+            Incluso desde el otro lado,
+            encontraré la forma de llegar a ti.
+        </p>
+
+    </header>
+
+    <!-- INICIO DE SESION DE LOBO -->
+
+    <section id="loginPanel" class="login-panel" hidden>
+
+        <h2>Bienvenido, Lobo 🐺</h2>
+
+        <form id="loginForm">
+
+            <label for="loginEmail">Correo electrónico</label>
+
+            <input
+                id="loginEmail"
+                type="email"
+                autocomplete="username"
+                required
+            >
+
+            <label for="loginPassword">Contraseña</label>
+
+            <input
+                id="loginPassword"
+                type="password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit" class="action-button">
+                Conectar con el otro lado
+            </button>
+
+        </form>
+
+        <p id="loginError" role="alert"></p>
+
+    </section>
+
+    <!-- TABLERO PRINCIPAL -->
+
+    <section id="boardPanel" hidden>
+
+        <!-- ESTADOS DE CONEXION -->
+
+        <div class="connection-panel">
+
+            <div class="connection-user">
+
+                <span class="avatar">🐺</span>
+
+                <div>
+                    <strong>Lobo</strong>
+
+                    <span id="loboStatus" class="status">
+                        <i class="status-dot"></i>
+                        Desconectado
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="connection-user">
+
+                <span class="avatar">🐑</span>
+
+                <div>
+                    <strong id="ovejitaName">Ovejita</strong>
+
+                    <span id="ovejitaStatus" class="status">
+                        <i class="status-dot"></i>
+                        Desconectada
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <p id="boardStatus" class="board-status"
+           aria-live="polite">
+            Esperando señales del otro lado...
+        </p>
+
+        <!-- PARED DE MADERA -->
+
+        <div id="lightWall" class="light-wall">
+
+            <!-- DECORACION SUPERIOR -->
+
+            <div class="decorative-lights"
+                 aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i>
+            </div>
+
+            <!-- ALFABETO -->
+
+            <div class="alphabet">
+
+                <!-- PRIMERA FILA -->
+
+                <div class="alphabet-row">
+
+                    <button type="button" class="letter-key" data-letter="A" aria-label="Letra A"><span class="bulb"></span><span>A</span></button>
+                    <button type="button" class="letter-key" data-letter="B" aria-label="Letra B"><span class="bulb"></span><span>B</span></button>
+                    <button type="button" class="letter-key" data-letter="C" aria-label="Letra C"><span class="bulb"></span><span>C</span></button>
+                    <button type="button" class="letter-key" data-letter="D" aria-label="Letra D"><span class="bulb"></span><span>D</span></button>
+                    <button type="button" class="letter-key" data-letter="E" aria-label="Letra E"><span class="bulb"></span><span>E</span></button>
+                    <button type="button" class="letter-key" data-letter="F" aria-label="Letra F"><span class="bulb"></span><span>F</span></button>
+                    <button type="button" class="letter-key" data-letter="G" aria-label="Letra G"><span class="bulb"></span><span>G</span></button>
+                    <button type="button" class="letter-key" data-letter="H" aria-label="Letra H"><span class="bulb"></span><span>H</span></button>
+                    <button type="button" class="letter-key" data-letter="I" aria-label="Letra I"><span class="bulb"></span><span>I</span></button>
+
+                </div>
+
+                <!-- SEGUNDA FILA -->
+
+                <div class="alphabet-row">
+
+                    <button type="button" class="letter-key" data-letter="J" aria-label="Letra J"><span class="bulb"></span><span>J</span></button>
+                    <button type="button" class="letter-key" data-letter="K" aria-label="Letra K"><span class="bulb"></span><span>K</span></button>
+                    <button type="button" class="letter-key" data-letter="L" aria-label="Letra L"><span class="bulb"></span><span>L</span></button>
+                    <button type="button" class="letter-key" data-letter="M" aria-label="Letra M"><span class="bulb"></span><span>M</span></button>
+                    <button type="button" class="letter-key" data-letter="N" aria-label="Letra N"><span class="bulb"></span><span>N</span></button>
+                    <button type="button" class="letter-key" data-letter="Ñ" aria-label="Letra Ñ"><span class="bulb"></span><span>Ñ</span></button>
+                    <button type="button" class="letter-key" data-letter="O" aria-label="Letra O"><span class="bulb"></span><span>O</span></button>
+                    <button type="button" class="letter-key" data-letter="P" aria-label="Letra P"><span class="bulb"></span><span>P</span></button>
+                    <button type="button" class="letter-key" data-letter="Q" aria-label="Letra Q"><span class="bulb"></span><span>Q</span></button>
+
+                </div>
+
+                <!-- TERCERA FILA -->
+
+                <div class="alphabet-row">
+
+                    <button type="button" class="letter-key" data-letter="R" aria-label="Letra R"><span class="bulb"></span><span>R</span></button>
+                    <button type="button" class="letter-key" data-letter="S" aria-label="Letra S"><span class="bulb"></span><span>S</span></button>
+                    <button type="button" class="letter-key" data-letter="T" aria-label="Letra T"><span class="bulb"></span><span>T</span></button>
+                    <button type="button" class="letter-key" data-letter="U" aria-label="Letra U"><span class="bulb"></span><span>U</span></button>
+                    <button type="button" class="letter-key" data-letter="V" aria-label="Letra V"><span class="bulb"></span><span>V</span></button>
+                    <button type="button" class="letter-key" data-letter="W" aria-label="Letra W"><span class="bulb"></span><span>W</span></button>
+                    <button type="button" class="letter-key" data-letter="X" aria-label="Letra X"><span class="bulb"></span><span>X</span></button>
+                    <button type="button" class="letter-key" data-letter="Y" aria-label="Letra Y"><span class="bulb"></span><span>Y</span></button>
+                    <button type="button" class="letter-key" data-letter="Z" aria-label="Letra Z"><span class="bulb"></span><span>Z</span></button>
+
+                </div>
+
+            </div>
+
+            <!-- DECORACION INFERIOR -->
+
+            <div class="decorative-lights bottom-lights"
+                 aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i>
+            </div>
+
+        </div>
+
+        <!-- CONTROLES DEL MENSAJE -->
+
+        <div class="message-panel">
+
+            <p class="instructions">
+                Presiona las luces para enviar
+                una señal al otro lado.
+            </p>
+
+            <div class="message-preview">
+                <span class="preview-label">TU SEÑAL</span>
+
+                    <p id="messagePreview" class="preview-text empty">
+                        Esperando tus letras...
+                    </p>
+                </div>
+            </div>
+
+            <div class="message-counter">
+                <span id="characterCount">0</span> / 40 caracteres
+            </div>
+
+            <div class="message-actions">
+
+                <button id="spaceButton" type="button"
+                        class="action-button">
+                    Espacio
+                </button>
+
+                <button id="deleteButton" type="button"
+                        class="action-button">
+                    Borrar
+                </button>
+
+                <button id="clearButton" type="button"
+                        class="action-button">
+                    Limpiar
+                </button>
+
+            </div>
+
+            <button id="sendButton" type="button"
+                    class="send-button" disabled>
+                Enviar al otro lado ♥
+            </button>
+
+            <div class="notification-settings">
+
+                    <p id="pushStatus">
+                        Activa las notificaciones para compartir
+                        y recibir avisos de presencia, escritura
+                        y nuevas señales.
+                    </p>
+
+                    <button
+                        id="enablePush"
+                        class="action-button"
+                        type="button"
+                        disabled>
+
+                        🔔 Permitir notificaciones
+
+                    </button>
+
+            </div>
+
+            <div class="secondary-actions">
+                <button id="stopButton"
+                        type="button"
+                        class="action-button"
+                        hidden>
+                    ■ Detener señal
+                </button>
+
+                <button id="soundButton" type="button"
+                        class="action-button"
+                        aria-pressed="true">
+                    ♪ Sonido: sí
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        Tú y yo, en cualquier dimensión. ♡
+    </footer>
+
+</main>
+
+<script type="module" src="pared.js?v=7"></script>
+
+</body>
+</html>

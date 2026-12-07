@@ -1,0 +1,774 @@
+
+/* =================================
+   NUESTRO HAWKINS
+   PARED DE LUCES
+   ================================= */
+
+:root {
+    color-scheme: dark;
+    --background: #10090d;
+    --text: #f1d9d2;
+    --muted: #b69b9b;
+    --red: #a52338;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    font-family: Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            #40131c 0%,
+            transparent 50%
+        ),
+        var(--background);
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #ffd38a;
+    outline-offset: 3px;
+}
+
+.hawkins {
+    width: 100%;
+    max-width: 740px;
+    margin: auto;
+    padding: 20px 12px 40px;
+}
+
+/* =================================
+   ENCABEZADO
+   ================================= */
+
+.hawkins-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.back-button {
+    display: block;
+    width: fit-content;
+    color: #d9a9a9;
+    text-decoration: none;
+    font-size: .85rem;
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: #d99595;
+    font-size: .7rem;
+    letter-spacing: 5px;
+}
+
+h1 {
+    margin: 10px 0;
+    color: #ef454e;
+    font-family: Georgia, serif;
+    font-size: clamp(1.7rem, 7vw, 3rem);
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 0 8px #ad152e,
+        0 0 25px #8a1329;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: .95rem;
+    line-height: 1.6;
+}
+
+/* =================================
+   INICIO DE SESION
+   ================================= */
+
+.login-panel {
+    max-width: 400px;
+    margin: 30px auto;
+    padding: 25px;
+    border: 1px solid #72333c;
+    border-radius: 12px;
+    background: #211017;
+}
+
+.login-panel h2 {
+    text-align: center;
+    font-family: Georgia, serif;
+}
+
+.login-panel form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.login-panel input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #62333b;
+    border-radius: 6px;
+    background: #130b0f;
+    color: var(--text);
+}
+
+#loginError {
+    color: #ff8c8c;
+    font-size: .85rem;
+}
+
+/* =================================
+   ESTADOS DE CONEXION
+   ================================= */
+
+.connection-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.connection-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 12px 8px;
+    border: 1px solid #512630;
+    border-radius: 8px;
+    background: #201017;
+}
+
+.connection-user > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.avatar {
+    font-size: 1.6rem;
+}
+
+.connection-user strong {
+    font-size: .9rem;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+    color: #a79696;
+    font-size: .72rem;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #716568;
+}
+
+.status.online .status-dot {
+    background: #6bdb8f;
+    box-shadow: 0 0 8px #6bdb8f;
+}
+
+.status.typing .status-dot {
+    background: #ffc55c;
+    box-shadow: 0 0 10px #ffc55c;
+    animation: status-pulse 1s infinite;
+}
+
+@keyframes status-pulse {
+    50% {
+        opacity: .35;
+    }
+}
+
+.board-status {
+    min-height: 32px;
+    text-align: center;
+    color: #d6a8a8;
+    font-size: .82rem;
+    margin: 18px 0 8px;
+}
+
+/* =================================
+   PARED DE MADERA
+   ================================= */
+
+.light-wall {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 10px 8px;
+
+    border: 3px solid #342013;
+    border-radius: 5px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 15%,
+            #10060099 100%
+        ),
+
+        repeating-linear-gradient(
+            90deg,
+            #27160d66 0px,
+            transparent 2px,
+            transparent 53px,
+            #1e110ccc 55px,
+            #97623844 57px
+        ),
+
+        repeating-linear-gradient(
+            90deg,
+            #845331 0px,
+            #92643c 3px,
+            #754929 7px,
+            #90613b 11px,
+            #704427 17px
+        );
+
+    box-shadow:
+        inset 0 0 35px #1a0a05,
+        0 0 30px #0009;
+}
+
+/* =================================
+   LUCES DECORATIVAS
+   ================================= */
+
+.decorative-lights {
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+
+    height: 42px;
+    padding: 6px 3px 0;
+
+    pointer-events: none;
+}
+
+.decorative-lights::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 0;
+    right: 0;
+    height: 12px;
+
+    border-bottom: 2px solid #211b15;
+    border-radius: 0 0 50% 50%;
+}
+
+.decorative-lights i {
+    position: relative;
+    z-index: 1;
+    width: 7px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--decor-color, #ffce67);
+
+    box-shadow:
+        0 0 7px var(--decor-color, #ffce67),
+        0 0 12px var(--decor-color, #ffce67);
+}
+
+.decorative-lights i::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 1px;
+    width: 5px;
+    height: 5px;
+    background: #22221b;
+    border-radius: 1px;
+}
+
+.decorative-lights i:nth-child(4n + 1) {
+    --decor-color: #ff553b;
+}
+
+.decorative-lights i:nth-child(4n + 2) {
+    --decor-color: #ffd16c;
+    margin-top: 6px;
+}
+
+.decorative-lights i:nth-child(4n + 3) {
+    --decor-color: #7ee09d;
+    margin-top: 10px;
+}
+
+.decorative-lights i:nth-child(4n + 4) {
+    --decor-color: #74bbff;
+    margin-top: 6px;
+}
+
+.bottom-lights {
+    margin-top: 10px;
+}
+
+/* =================================
+   DISTRIBUCION DEL ALFABETO
+   ================================= */
+
+.alphabet {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 12px 0;
+}
+
+.alphabet-row {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 2px;
+}
+
+/* Cable exclusivo para cada fila */
+
+.alphabet-row::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 2px;
+    right: 2px;
+
+    height: 5px;
+
+    border-top: 3px solid #25221a;
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+/* =================================
+   BOTONES DE LAS LETRAS
+   ================================= */
+
+.letter-key {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    min-width: 0;
+    min-height: 76px;
+    gap: 10px;
+    padding: 7px 0 0;
+
+    border: none;
+    border-radius: 3px;
+    background: transparent;
+
+    color: #20130c;
+    font-family: "Segoe Print",
+                 "Comic Sans MS",
+                 cursive;
+    font-size: clamp(18px, 5.8vw, 38px);
+    font-weight: bold;
+
+    text-shadow: 1px 1px 1px #ba885644;
+
+    --bulb-color: #ffc34c;
+}
+
+.letter-key:nth-child(4n + 1) {
+    --bulb-color: #ff453c;
+}
+
+.letter-key:nth-child(4n + 2) {
+    --bulb-color: #ffca53;
+}
+
+.letter-key:nth-child(4n + 3) {
+    --bulb-color: #75e6a1;
+}
+
+.letter-key:nth-child(4n + 4) {
+    --bulb-color: #69b8ff;
+}
+
+/* =================================
+   BOMBILLAS INDIVIDUALES
+   ================================= */
+
+.bulb {
+    position: relative;
+    display: block;
+
+    width: clamp(9px, 3.3vw, 17px);
+    height: clamp(16px, 5vw, 28px);
+
+    border: 1px solid #30251b;
+    border-radius: 45% 45% 50% 50%;
+
+    background:
+        radial-gradient(
+            ellipse at 30% 25%,
+            #ffffff66,
+            transparent 50%
+        ),
+        var(--bulb-color);
+
+    opacity: .72;
+    filter: brightness(.55) saturate(.8);
+
+    transition:
+        filter .08s,
+        box-shadow .08s,
+        opacity .08s;
+}
+
+/* Base de la bombilla */
+
+.bulb::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 15%;
+    width: 70%;
+    height: 7px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #171914,
+            #414039,
+            #151711
+        );
+
+    border-radius: 2px 2px 0 0;
+}
+
+/* Reflejo del cristal */
+
+.bulb::after {
+    content: "";
+    position: absolute;
+    top: 20%;
+    left: 22%;
+    width: 16%;
+    height: 42%;
+
+    background: #ffffff77;
+    border-radius: 50%;
+}
+
+/* =================================
+   BOMBILLA ENCENDIDA
+   ================================= */
+
+.letter-key.is-lit .bulb,
+.letter-key:active .bulb {
+    opacity: 1;
+    filter: brightness(1.5) saturate(1.1);
+
+    box-shadow:
+        0 0 3px #fff5dd,
+        0 0 7px var(--bulb-color),
+        0 0 12px var(--bulb-color);
+}
+
+.letter-key.is-lit > span:last-child {
+    color: #fff0bf;
+
+    text-shadow:
+        0 0 5px var(--bulb-color);
+}
+
+/* =================================
+   PANEL DE MENSAJES
+   ================================= */
+
+.message-panel {
+    padding: 20px 0;
+    text-align: center;
+}
+
+.instructions {
+    font-size: .88rem;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.message-counter {
+    margin: 15px 0;
+    color: #e4b99f;
+    font-size: .8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.message-actions,
+.secondary-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.action-button {
+    flex: 1;
+    padding: 12px 6px;
+
+    border: 1px solid #66343e;
+    border-radius: 6px;
+
+    background: #26141a;
+    color: #e9c7c7;
+
+    font-size: .82rem;
+}
+
+.action-button:not(:disabled):active {
+    background: #54242e;
+}
+
+.send-button {
+    width: 100%;
+    padding: 16px;
+    margin: 15px 0;
+
+    border: 1px solid #b64a4a;
+    border-radius: 6px;
+
+    background: #782333;
+    color: #ffe2df;
+
+    font-family: Georgia, serif;
+    font-size: 1rem;
+
+    box-shadow: 0 0 16px #a51b2929;
+}
+
+.send-button:not(:disabled):active {
+    background: #b12d43;
+}
+
+footer {
+    text-align: center;
+    color: #a88282;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: .85rem;
+    padding: 18px 0;
+}
+
+/* =================================
+   ADAPTACION A CELULARES
+   ================================= */
+
+@media (max-width: 480px) {
+
+    .hawkins {
+        padding: 15px 10px 30px;
+    }
+
+    .light-wall {
+        padding: 8px 4px;
+        border-width: 2px;
+    }
+
+    .alphabet {
+        gap: 12px;
+    }
+
+    .letter-key {
+        min-height: 65px;
+        gap: 8px;
+    }
+
+    .connection-user {
+        gap: 5px;
+    }
+
+    .avatar {
+        font-size: 1.35rem;
+    }
+
+}
+
+/* =================================
+   PANTALLAS GRANDES
+   ================================= */
+
+@media (min-width: 600px) {
+
+    .light-wall {
+        padding: 20px;
+    }
+
+    .alphabet {
+        gap: 28px;
+    }
+
+    .letter-key {
+        min-height: 105px;
+    }
+
+    .decorative-lights i {
+        width: 9px;
+        height: 16px;
+    }
+
+}
+
+/* Reducir animaciones si el usuario
+   lo ha solicitado en su dispositivo */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .status.typing .status-dot {
+        animation: none;
+    }
+
+    .bulb {
+        transition: none;
+    }
+
+}
+
+/* =================================
+   VISTA PREVIA DEL MENSAJE
+   ================================= */
+
+.message-preview {
+    position: relative;
+    min-height: 95px;
+    margin: 18px 0 10px;
+    padding: 15px;
+
+    background: #0c090b;
+    border: 1px solid #69313b;
+    border-radius: 8px;
+
+    box-shadow:
+        inset 0 0 20px #000,
+        0 0 12px #8a17291a;
+
+    text-align: left;
+}
+
+.preview-label {
+    display: block;
+    margin-bottom: 12px;
+
+    color: #b26f78;
+    font-size: .65rem;
+    letter-spacing: 3px;
+}
+
+.preview-text {
+    margin: 0;
+    min-height: 30px;
+
+    color: #ffd5a3;
+    font-family: "Courier New", monospace;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+
+    text-shadow: 0 0 8px #ff9e4d66;
+}
+
+.preview-text.empty {
+    color: #76565c;
+    font-size: .85rem;
+    letter-spacing: 1px;
+    font-style: italic;
+    text-shadow: none;
+}
+
+/* Cursor parpadeante */
+
+.preview-text:not(.empty)::after {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 4px;
+
+    background: #ffba73;
+    vertical-align: middle;
+
+    box-shadow: 0 0 8px #ff9e4d;
+
+    animation: hawkins-cursor .8s infinite;
+}
+
+@keyframes hawkins-cursor {
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .preview-text:not(.empty)::after {
+        animation: none;
+    }
+}
+/* =================================
+   CONTROL DE SENAL ACTIVA
+   ================================= */
+
+#stopButton {
+    padding: 14px 12px;
+    background: #842536;
+    border: 1px solid #d85b65;
+    color: #ffe0dc;
+    font-weight: bold;
+    box-shadow: 0 0 15px #a51b2933;
+}
+
+#stopButton:not(:disabled):active {
+    background: #b43145;
+}
+
+/* Las luces deben conservar su brillo
+   aunque no se permita presionarlas */
+
+.letter-key:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+.secondary-actions [hidden],
+.message-panel [hidden] {
+    display: none !important;
+}

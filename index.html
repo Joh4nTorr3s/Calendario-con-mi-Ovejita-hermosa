@@ -1,20 +1,51 @@
 <!doctype html>
 <html lang="es">
 <head>
-    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-<script>
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
-  OneSignalDeferred.push(async function(OneSignal) {
-    await OneSignal.init({
-      appId: "d0db7b62-29cc-40fc-9f30-cc4fc36b7a34",
-    });
-  });
+    <script>
+    if (location.hostname === 'joh4ntorr3s.github.io') {
+
+        window.OneSignalDeferred =
+            window.OneSignalDeferred || [];
+
+        OneSignalDeferred.push(
+            async function (OneSignal) {
+
+                await OneSignal.init({
+                    appId: "d0db7b62-29cc-40fc-9f30-cc4fc36b7a34"
+                });
+
+            }
+        );
+
+        const sdk = document.createElement('script');
+
+        sdk.src =
+            'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+
+        document.head.appendChild(sdk);
+    }
 </script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10090d"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="description" content="Un diciembre especial, al otro lado.">
 <title>Diciembre · Para ti, mi ovejita..</title><link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <div class="atmosphere" aria-hidden="true"><div class="mist"></div><div id="particles"></div></div>
+<a
+    id="hawkinsFloat"
+    class="hawkins-float"
+    href="./pared/"
+    aria-label="Abrir nuestra pared de luces"
+    hidden>
+
+    <span class="hawkins-bulb">💡</span>
+
+    <span
+        id="hawkinsPending"
+        class="hawkins-pending"
+        hidden>
+    </span>
+
+</a>
 <main id="calendar" class="calendar">
 <header class="heading"><span class="eyebrow">DICIEMBRE · 2026</span><div class="title-rule"></div><h1>DICIEMBRE</h1><div class="title-rule lower"></div><p class="subtitle">Para ti, mi ovejita..</p><p class="tagline">31 portales · Un mundo para nosotros</p></header>
 <div class="statusbar"><span id="progress">1 de 31 portales abiertos</span><button id="sound" class="small-button" type="button" aria-pressed="false">♪ Música: no</button></div>
@@ -28,4 +59,8 @@
 <div id="toast" class="toast" role="status" hidden></div>
 <audio id="ambient" src="assets/intro.mp3" loop preload="auto"></audio>
 <script src="app.js?v=4" defer></script>
+<script
+    type="module"
+    src="./pared/calendario.js?v=2">
+</script>
 </body></html>
