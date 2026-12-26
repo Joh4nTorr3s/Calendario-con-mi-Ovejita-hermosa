@@ -55,6 +55,89 @@ function createTrack(item,player){
  track.append(label,toggle,player,tip);refresh();if(player.error)reportError();
  return {track,play,player};
 }
+
+/* Portal 25: recuerdos en capas, con una única canción de fondo. */
+let disposeSlideshow=null;
+function renderSlideshow(data,body,onGesture){
+ const items=(Array.isArray(data.items)?data.items:[]).filter(item=>item&&['image','video'].includes(item.type)&&localMedia(item.src));
+ if(!items.length)return;
+ const section=node('section','christmas-album');
+ const stage=node('button','christmas-stage');stage.type='button';
+ const counter=node('p','christmas-count');
+ const hint=node('p','christmas-hint','Toca la fotografía para descubrir el siguiente recuerdo');
+ const replay=node('button','small-button christmas-replay','Volver a ver nuestros recuerdos');replay.type='button';replay.hidden=true;
+ const status=node('span','christmas-status');status.setAttribute('role','status');status.hidden=true;
+ section.append(counter,stage,hint,replay);body.append(section);
+ let index=-1,current=null,pending=null,preloaded=null,locked=false,disposed=false,transitionTimer=0,loadTimer=0;
+ function release(layer){
+  if(!layer)return;
+  const media=layer.querySelector('video,img');
+  if(media?.tagName==='VIDEO'){media.pause();media.removeAttribute('src');media.load();}
+  else if(media)media.removeAttribute('src');
+  layer.remove();
+ }
+ function makeLayer(i){
+  const item=items[i],layer=node('span','christmas-layer');
+  const media=node(item.type==='video'?'video':'img','christmas-media');
+  if(item.type==='video'){
+   media.muted=true;media.defaultMuted=true;media.volume=0;media.loop=true;media.playsInline=true;media.preload='auto';media.controls=false;
+   media.setAttribute('muted','');media.setAttribute('playsinline','');
+  }else{media.alt='Nuestro recuerdo '+(i+1);media.decoding='async';}
+  layer.append(media);
+  const ready=new Promise(resolve=>{
+   const finish=ok=>resolve(ok);
+   media.addEventListener(item.type==='video'?'loadeddata':'load',()=>finish(true),{once:true});
+   media.addEventListener('error',()=>finish(false),{once:true});
+   media.src=item.src;
+   if(item.type==='video'&&media.readyState>=2)finish(true);
+   if(item.type==='image'&&media.complete&&media.naturalWidth)finish(true);
+  });
+  return {i,layer,media,ready};
+ }
+ function setLabel(){
+  counter.textContent=String(index+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');
+  const last=index===items.length-1;
+  stage.setAttribute('aria-label',last?'Último recuerdo':'Recuerdo '+(index+1)+'. Toca para avanzar');
+  hint.textContent=last?'Feliz Navidad, mi ovejita ♡':'Toca la pantalla para ver el siguiente recuerdo';
+  replay.hidden=!last;
+ }
+ async function show(i){
+  if(disposed||locked)return;
+  locked=true;stage.setAttribute('aria-busy','true');replay.hidden=true;
+  status.textContent='Cargando recuerdo…';status.hidden=false;stage.append(status);
+  const next=preloaded?.i===i?preloaded:makeLayer(i);
+  if(preloaded&&preloaded!==next)release(preloaded.layer);
+  preloaded=null;pending=next;
+  const loaded=await Promise.race([next.ready,new Promise(resolve=>{loadTimer=setTimeout(()=>resolve(false),12000);})]);
+  clearTimeout(loadTimer);loadTimer=0;
+  if(disposed)return;
+  pending=null;status.hidden=true;
+  if(!loaded){release(next.layer);next.layer.replaceChildren(node('span','christmas-error','No se pudo cargar este recuerdo. Toca para continuar.'));}
+  const old=current;current=next.layer;index=i;
+  current.classList.add('christmas-incoming');stage.append(current);
+  if(next.media.tagName==='VIDEO'&&loaded){next.media.muted=true;next.media.play().catch(()=>{hint.textContent='Toca para continuar al siguiente recuerdo';});}
+  setLabel();
+  const finish=()=>{
+   if(disposed)return;
+   release(old);current.classList.remove('christmas-incoming');
+   locked=false;stage.setAttribute('aria-busy','false');
+   if(index+1<items.length)preloaded=makeLayer(index+1);
+  };
+  if(reduceMotion.matches||!old)finish();else transitionTimer=setTimeout(finish,720);
+ }
+ stage.addEventListener('click',()=>{
+  onGesture();
+  if(!locked&&index<items.length-1)show(index+1);
+ });
+ replay.addEventListener('click',()=>{onGesture();show(0);});
+ disposeSlideshow=()=>{
+  disposed=true;clearTimeout(loadTimer);clearTimeout(transitionTimer);
+  release(pending?.layer);release(preloaded?.layer);
+  for(const layer of stage.querySelectorAll('.christmas-layer'))release(layer);
+ };
+ show(0);
+}
+
 function renderContent(data){const body=$('detailBody');body.replaceChildren();$('detailSubtitle').textContent=data.subtitle||`Portal ${currentDay}`;
 for(const photo of (Array.isArray(data.photos)?data.photos:[])){const src=localMedia(photo.src);if(!src)continue;const frame=node('div','photo-frame'),img=node('img');img.src=src;img.alt=photo.alt||'Un recuerdo de nosotros';img.decoding='async';img.addEventListener('error',()=>{frame.replaceChildren(node('p','media-note','La foto todavía no está disponible.'));});frame.append(img);body.append(frame);}
 // Reproducción de videos en los portales
@@ -85,6 +168,8 @@ for (const video of (Array.isArray(data.videos) ? data.videos : [])) {
 }
 if(typeof data.text==='string'&&data.text.trim())body.append(node('p','letter',data.text));
 let firstTrack=null;
+let retriedSlideshowMusic=false;
+if(data.slideshow)renderSlideshow(data.slideshow,body,()=>{if(!retriedSlideshowMusic&&firstTrack&&soundEnabled&&firstTrack.player.paused){retriedSlideshowMusic=true;firstTrack.play();}});
 for(const item of (Array.isArray(data.audio)?data.audio:[])){
  const src=localMedia(item.src);if(!src)continue;
  let player;
@@ -394,7 +479,7 @@ function renderQuiz(quiz,body){
 async function loadContent(day){const request=++activeRequest,body=$('detailBody');body.replaceChildren(node('p','empty','Abriendo el recuerdo…'));try{const res=await fetch(`contenido/${String(day).padStart(2,'0')}.json`,{cache:'no-store'});if(!res.ok)throw new Error(String(res.status));const data=await res.json();if(request===activeRequest&&currentDay===day){rememberAudio(day,data);renderContent(data);}}catch(err){if(request!==activeRequest||currentDay!==day)return;discardPreparedAudio();body.replaceChildren(node('p','empty','Este recuerdo todavía se está preparando o no hay conexión. Vuelve a intentarlo más tarde. ♡'));const retry=node('button','small-button retry','Volver a intentar');retry.addEventListener('click',()=>loadContent(day));body.append(retry);}}
 async function selectDay(day,b){if(busy||currentDay!==null)return;if(!isOpen(day)){toast(`Este portal todavía está cerrado.\nSe abre el ${dateLabel(day)}.\nFaltan ${timeLeft(unlockAt(day)-Date.now())}.`);return;}
 busy=true;previousFocus=b;currentDay=day;if(!primePortalAudio(day))stopAmbient();$('toast').hidden=true;$('detailTitle').textContent=`${day} de diciembre`;$('detailSubtitle').textContent=day===1?'Primer portal':`Portal ${day}`;$('detailBody').replaceChildren(node('p','empty','Abriendo el recuerdo…'));await cross(b,()=>{calendar.hidden=true;detail.hidden=false;window.scrollTo(0,0);loadContent(day);});$('back').focus({preventScroll:true});busy=false;}
-async function goBack(){if(busy||currentDay===null)return;busy=true;activeRequest++;discardPreparedAudio();for(const audio of $('detailBody').querySelectorAll('audio')){audio.pause();audio.removeAttribute('src');audio.load();}detail.hidden=true;calendar.hidden=false;currentDay=null;startAmbient();previousFocus?.scrollIntoView({block:'nearest'});previousFocus?.focus({preventScroll:true});busy=false;}
+async function goBack(){if(busy||currentDay===null)return;busy=true;activeRequest++;if(disposeSlideshow){disposeSlideshow();disposeSlideshow=null;}discardPreparedAudio();for(const audio of $('detailBody').querySelectorAll('audio')){audio.pause();audio.removeAttribute('src');audio.load();}detail.hidden=true;calendar.hidden=false;currentDay=null;startAmbient();previousFocus?.scrollIntoView({block:'nearest'});previousFocus?.focus({preventScroll:true});busy=false;}
 $('back').addEventListener('click',goBack);$('backBottom').addEventListener('click',goBack);document.addEventListener('keydown',e=>{if(e.key==='Escape')goBack();});document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateClock();});window.addEventListener('focus',updateClock);
 for(let i=0;i<24;i++){const p=node('i','particle');p.style.setProperty('--x',`${(i*43.7)%100}%`);p.style.setProperty('--y',`${(i*29.3)%100}%`);p.style.setProperty('--s',`${1+i%3}px`);p.style.setProperty('--d',`${7+i%8}s`);p.style.setProperty('--delay',`${-(i%11)}s`);$('particles').append(p);}updateClock();setInterval(updateClock,1000);
 for(const day of dates.filter(d=>isOpen(d)||d===2))prefetchAudio(day);

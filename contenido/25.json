@@ -1,0 +1,54 @@
+{
+  "subtitle": "Feliz Navidad, mi ovejita ♡",
+  "audio": [
+    {
+      "src": "assets/navidad/Ben E. King _ Stand By Me [Letra   Video](MP3_160K).mp3",
+      "title": "Stand by Me · Ben E. King",
+      "loop": true
+    }
+  ],
+  "slideshow": {
+    "items": [
+      {
+        "type": "image",
+        "src": "assets/navidad/IMG_20261115_204556_467.jpg"
+      },
+      {
+        "type": "image",
+        "src": "assets/navidad/IMG_20261115_204613_536.jpg"
+      },
+      {
+        "type": "image",
+        "src": "assets/navidad/IMG_20261115_204728_181.jpg"
+      },
+      {
+        "type": "image",
+        "src": "assets/navidad/IMG_20261115_204814_190.jpg"
+      },
+      {
+        "type": "image",
+        "src": "assets/navidad/IMG_20261115_204824_808.jpg"
+      },
+      {
+        "type": "image",
+        "src": "assets/navidad/IMG_20261212_205908_863.jpg"
+      },
+      {
+        "type": "image",
+        "src": "assets/navidad/IMG_20261212_205918_108.jpg"
+      },
+      {
+        "type": "image",
+        "src": "assets/navidad/IMG_20261218_170405_917.jpg"
+      },
+      {
+        "type": "image",
+        "src": "assets/navidad/IMG_20261218_171116_497.jpg"
+      },
+      {
+        "type": "image",
+        "src": "assets/navidad/IMG_20261218_212408_650.jpg"
+      }
+    ]
+  }
+}
