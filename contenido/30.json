@@ -1,4 +1,10 @@
 {
   "subtitle": "Un pequeño recuerdo para mi ovejita",
+  "videos": [
+    {
+      "src": "assets/portal-30.mp4",
+      "title": "lluvia no te vayas"
+    }
+  ],
   "text": "Gracias por cada sonrisa, cada conversación y cada momento compartido. Me hace feliz que seas parte de mi diciembre, mi niña."
 }
